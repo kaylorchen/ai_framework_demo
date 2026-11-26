@@ -17,6 +17,9 @@
 #ifdef NNRT
 #include "platform/nnrt/nnrt.h"
 #endif
+#ifdef X5H
+#include "platform/rcar_x5h/x5h.h"
+#endif
 #include "fstream"
 #include "tools.h"
 
@@ -47,6 +50,13 @@ void YoloThreadpool::Initialize(const char *model_data,
 #ifdef NNRT
     if (model_extension == "om") {
       CreateAiInstance<Nnrt>(model_data, model_size, threads);
+    }
+#endif
+#ifdef X5H
+    // X5H 的模型后缀是 .nnx；后端单实例独占 NPU，多线程会争用同一设备，
+    // 因此调用方应传 threads=1（这里不阻止，但会共享同一块硬件）。
+    if (model_extension == "nnx") {
+      CreateAiInstance<ai_framework::X5h>(model_data, model_size, threads);
     }
 #endif
     KAYLORDUT_LOG_INFO("number of instances is {}", this->instances_.size());

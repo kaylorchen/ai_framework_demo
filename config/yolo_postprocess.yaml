@@ -1,160 +1,160 @@
 person:
-  confidence_threshold: 0.4
+  confidence_threshold: 0.25
 bicycle:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 car:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 motorcycle:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 airplane:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 bus:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 train:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 truck:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 boat:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 traffic_light:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 fire_hydrant:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 stop_sign:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 parking_meter:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 bench:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 bird:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 cat:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 dog:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 horse:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 sheep:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 cow:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 elephant:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 bear:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 zebra:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 giraffe:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 backpack:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 umbrella:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 handbag:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 tie:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 suitcase:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 frisbee:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 skis:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 snowboard:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 sports_ball:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 kite:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 baseball_bat:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 baseball_glove:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 skateboard:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 surfboard:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 tennis_racket:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 bottle:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 wine_glass:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 cup:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 fork:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 knife:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 spoon:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 bowl:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 banana:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 apple:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 sandwich:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 orange:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 broccoli:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 carrot:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 hot_dog:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 pizza:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 donut:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 cake:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 chair:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 couch:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 potted_plant:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 bed:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 dining_table:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 toilet:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 tv:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 laptop:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 mouse:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 remote:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 keyboard:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 cell_phone:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 microwave:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 oven:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 toaster:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 sink:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 refrigerator:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 book:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 clock:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 vase:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 scissors:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 teddy_bear:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 hair_drier:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25
 toothbrush:
-  confidence_threshold: 0.6
+  confidence_threshold: 0.25

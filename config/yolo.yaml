@@ -11,7 +11,7 @@
 #model_path: "../model/yolo/yolo11n.trt"
 #model_path: "../model/yolo/yolo11n-pose.rknn"
 #model_path: "../model/yolo/20260115/yolov8n.rknn"
-model_path: "../model/yolo/20260115/yolo26n.rknn"
+model_path: "/home/ubuntu/cmp/npy200/hardware.nnx"
 #model_path: "../model/yolo/20260115/yolo11n.rknn"
 #model_path: "../model/yolo/yolo26/yolo.rknn"
 #model_path: "../model/yolo/yolo26/yolo.trt"

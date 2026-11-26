@@ -41,6 +41,18 @@ if (ai_instance_nnrt_FOUND)
     set(AI_LIB ${ai_instance_nnrt_LIBS})
     add_definitions(-DNNRT=1)
 endif ()
+
+find_package(ai_instance_x5h QUIET)
+if (ai_instance_x5h_FOUND)
+    message(STATUS "Found ai_instance_x5h")
+    set(AI_LIB ${ai_instance_x5h_LIBS})
+    add_definitions(-DX5H=1)
+    # image_process 等子目标不链接 AI_LIB，但需要 ai_instance.h，这里显式带上头文件路径
+    get_target_property(_x5h_include_dirs ai_instance_x5h INTERFACE_INCLUDE_DIRECTORIES)
+    if (_x5h_include_dirs)
+        include_directories(${_x5h_include_dirs})
+    endif ()
+endif ()
 message(STATUS "AI_LIB is ${AI_LIB}")
 
 

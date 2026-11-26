@@ -15,6 +15,8 @@
 #include "platform/onnxruntime/onnxruntime.h"
 #elif defined(RK3588)
 #include "platform/rockchip/rk3588.h"
+#elif defined(X5H)
+#include "platform/rcar_x5h/x5h.h"
 #endif
 #include "condition_variable"
 

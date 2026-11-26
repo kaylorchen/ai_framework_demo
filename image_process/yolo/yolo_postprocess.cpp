@@ -4,6 +4,21 @@
 
 #include "yolo_postprocess.h"
 
+// 各后端对外提供的数据类型不同：TRT/ONNX/NNRT/X5H 给的是反量化后的 float，
+// RKNN 给的是 int8。新增后端只需在这里加一个宏条件，避免散落多处判断。
+#if defined(X5H)
+#define YOLO_IS_FLOAT_FORMAT(fmt)                                     \
+  ((fmt) == ModelFormat::TRT_FORMAT ||                               \
+   (fmt) == ModelFormat::ONNX_FORMAT ||                              \
+   (fmt) == ModelFormat::NNRT_FORMAT ||                              \
+   (fmt) == ModelFormat::X5H_FORMAT)
+#else
+#define YOLO_IS_FLOAT_FORMAT(fmt)                                     \
+  ((fmt) == ModelFormat::TRT_FORMAT ||                               \
+   (fmt) == ModelFormat::ONNX_FORMAT ||                              \
+   (fmt) == ModelFormat::NNRT_FORMAT)
+#endif
+
 #include <cmath>
 #include <set>
 
@@ -383,6 +398,14 @@ void YoloPostProcess::ProcessSegment(const void *mask_tensor,
 }
 
 static void compute_dfl(float *tensor, int dfl_len, float *box) {
+#if defined(X5H)
+  // YOLO26 等“直接回归”的 box 头只有 4 个通道（dfl_len == 1），
+  // 数值本身就是 l/t/r/b 距离，套 DFL 期望会恒为 0（表现为框宽为 0）。
+  if (dfl_len == 1) {
+    for (int b = 0; b < 4; ++b) box[b] = tensor[b];
+    return;
+  }
+#endif
   for (int b = 0; b < 4; b++) {
     float exp_t[dfl_len];
     float exp_sum = 0;
@@ -436,9 +459,7 @@ uint16_t YoloPostProcess::ProcessPose(const void *box_tensor,
                  : 0;
       int max_class_id = -1;
       // 因为pose这个模型只是检测人的类型，所以只有一个种类
-      if (model_format_ == ModelFormat::TRT_FORMAT ||
-          model_format_ == ModelFormat::ONNX_FORMAT ||
-          model_format_ == ModelFormat::NNRT_FORMAT) {
+      if (YOLO_IS_FLOAT_FORMAT(model_format_)) {
         if (score_tensor_float[offset] > conf_threshold_->at(0) &&
             score_tensor_float[offset] > max_score_float) {
           max_score_float = score_tensor_float[offset];
@@ -456,9 +477,7 @@ uint16_t YoloPostProcess::ProcessPose(const void *box_tensor,
         float box[4];
         float before_dfl[dfl_len_ * 4];
         for (int k = 0; k < dfl_len_ * 4; ++k) {
-          if (model_format_ == ModelFormat::ONNX_FORMAT ||
-              model_format_ == ModelFormat::NNRT_FORMAT ||
-              model_format_ == ModelFormat::TRT_FORMAT) {
+          if (YOLO_IS_FLOAT_FORMAT(model_format_)) {
             before_dfl[k] = box_tensor_float[offset];
           } else if (model_format_ == ModelFormat::RKNN_FORMAT) {
             before_dfl[k] =
@@ -478,9 +497,7 @@ uint16_t YoloPostProcess::ProcessPose(const void *box_tensor,
         _bbox.y2 = (box[3] + i + 0.5) * stride;
         bboxes_.push_back(_bbox);
         class_id_.push_back(max_class_id);
-        if (model_format_ == ModelFormat::ONNX_FORMAT ||
-            model_format_ == ModelFormat::NNRT_FORMAT ||
-            model_format_ == ModelFormat::TRT_FORMAT) {
+        if (YOLO_IS_FLOAT_FORMAT(model_format_)) {
           obj_probs_.push_back(max_score_float);
           offset = i * grid_w + j;
           for (int k = 0; k < 17; ++k) {
@@ -563,9 +580,7 @@ uint16_t YoloPostProcess::ProcessDetect(const void *box_tensor,
   for (int i = 0; i < grid_h; i++) {
     for (int j = 0; j < grid_w; ++j) {
       int offset = i * grid_w + j;
-      if (model_format_ == ModelFormat::ONNX_FORMAT ||
-          model_format_ == ModelFormat::TRT_FORMAT ||
-          model_format_ == ModelFormat::NNRT_FORMAT) {
+      if (YOLO_IS_FLOAT_FORMAT(model_format_)) {
         if (sum_score_tensor_float[offset] < sum_conf_threshold_) {
           continue;
         }
@@ -582,9 +597,7 @@ uint16_t YoloPostProcess::ProcessDetect(const void *box_tensor,
                  : 0;
       int max_class_id = -1;
       for (size_t k = 0; k < conf_threshold_->size(); ++k) {
-        if (model_format_ == ModelFormat::ONNX_FORMAT ||
-            model_format_ == ModelFormat::TRT_FORMAT ||
-            model_format_ == ModelFormat::NNRT_FORMAT) {
+        if (YOLO_IS_FLOAT_FORMAT(model_format_)) {
           if (score_tensor_float[offset] > conf_threshold_->at(k) &&
               score_tensor_float[offset] > max_score_float) {
             max_score_float = score_tensor_float[offset];
@@ -610,9 +623,7 @@ uint16_t YoloPostProcess::ProcessDetect(const void *box_tensor,
         float box[4];
         float before_dfl[dfl_len_ * 4];
         for (int k = 0; k < dfl_len_ * 4; ++k) {
-          if (model_format_ == ModelFormat::ONNX_FORMAT ||
-              model_format_ == ModelFormat::TRT_FORMAT ||
-              model_format_ == ModelFormat::NNRT_FORMAT) {
+          if (YOLO_IS_FLOAT_FORMAT(model_format_)) {
             before_dfl[k] = box_tensor_float[offset];
           } else if (model_format_ == ModelFormat::RKNN_FORMAT) {
             before_dfl[k] =
@@ -655,9 +666,7 @@ uint16_t YoloPostProcess::ProcessDetect(const void *box_tensor,
           continue;
         }
         bboxes_.push_back(_bbox);
-        if (model_format_ == ModelFormat::ONNX_FORMAT ||
-            model_format_ == ModelFormat::TRT_FORMAT ||
-            model_format_ == ModelFormat::NNRT_FORMAT) {
+        if (YOLO_IS_FLOAT_FORMAT(model_format_)) {
           obj_probs_.push_back(max_score_float);
         } else if (model_format_ == ModelFormat::RKNN_FORMAT) {
           auto max_score =
