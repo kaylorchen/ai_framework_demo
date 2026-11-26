@@ -88,6 +88,17 @@ YoloPostProcess::YoloPostProcess(const ai_framework::Config &config,
     model_type_ = ModelType::DETECTION_V13;
   } else if (ContainsSubString(output_boxes_name, "yolo11_detect")) {
     model_type_ = ModelType::DETECTION_V11;
+#if defined(X5H)
+  } else if (ContainsSubString(output_boxes_name, "yolo26_segment")) {
+    // yolo26-seg 的输出名形如 yolo26_segment_output0_box，需要识别成分割模型，
+    // 否则 model_type 保持默认值、seg_mat 永远为空（表现为“分割不显示”）。
+    model_type_ = ModelType::SEGMENT_V11;
+    auto tmp = config.output_layer_shape.rbegin();
+    seg_width_ = tmp->second.at(3);
+    seg_height_ = tmp->second.at(2);
+    KAYLORDUT_LOG_INFO("yolo26_segment resolution: {}x{}", seg_width_,
+                       seg_height_);
+#endif
   } else if (ContainsSubString(output_boxes_name, "yolo11_segment")) {
     model_type_ = ModelType::SEGMENT_V11;
     auto tmp = config.output_layer_shape.rbegin();

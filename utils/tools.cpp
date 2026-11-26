@@ -179,11 +179,25 @@ void AddWeightedSegment(cv::Mat &image, const cv::Mat &seg_mat, int id) {
   cv::resize(seg_mat(cv::Rect(x, y, rect_w, rect_h)), all_size_seg_mat,
              image.size(), cv::INTER_NEAREST);
   auto count = id % N_CLASS_COLORS;
+#if defined(X5H)
+  // X5H：只在掩膜区域叠加颜色。上面的 addWeighted(image, 0.8, mask, 0.2) 会把
+  // 非掩膜区域也混入黑色，整图发暗，看起来像“分割没有显示”。
+  {
+    cv::Mat color_layer = cv::Mat::zeros(image.size(), image.type());
+    ApplyColorWithMask(color_layer, all_size_seg_mat,
+                       cv::Scalar(class_colors[count][0], class_colors[count][1],
+                                  class_colors[count][2]));
+    cv::Mat blended;
+    cv::addWeighted(image, 0.6, color_layer, 0.4, 0, blended);
+    blended.copyTo(image, all_size_seg_mat);
+  }
+#else
   cv::Mat mask = cv::Mat::zeros(image.size(), image.type());
   ApplyColorWithMask(mask, all_size_seg_mat,
                      cv::Scalar(class_colors[count][0], class_colors[count][1],
                                 class_colors[count][2]));
   cv::addWeighted(image, 0.8, mask, 0.2, 0, image);
+#endif
 }
 
 cv::Mat GetImageResult(const cv::Mat &original_image,
@@ -193,6 +207,22 @@ cv::Mat GetImageResult(const cv::Mat &original_image,
   auto image = original_image.clone();
   int width = image.cols;
   int height = image.rows;
+#if defined(X5H)
+  if (std::getenv("X5H_DBG_SEG") != nullptr) {
+    static int dbg_cnt = 0;
+    if (dbg_cnt++ < 3) {
+      std::printf("[dbg] results=%zu\n", results.size());
+      for (size_t i = 0; i < results.size() && i < 4; ++i) {
+        const auto &rr = results[i];
+        std::printf("[dbg] #%zu type=%d cls=%d conf=%.3f seg=%dx%d 非零=%d\n", i,
+                    static_cast<int>(rr.model_type), rr.class_id, rr.obj_prob,
+                    rr.seg_mat.empty() ? 0 : rr.seg_mat.cols,
+                    rr.seg_mat.empty() ? 0 : rr.seg_mat.rows,
+                    rr.seg_mat.empty() ? -1 : cv::countNonZero(rr.seg_mat));
+      }
+    }
+  }
+#endif
   std::vector<Object> objects;
   for (auto result : results) {
     if (result.model_type == YoloPostProcess::ModelType::SEGMENT_V11) {
