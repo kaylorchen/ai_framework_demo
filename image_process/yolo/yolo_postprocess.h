@@ -82,7 +82,7 @@ class YoloPostProcess {
   std::vector<float> kpt;
   std::vector<float> visibilities;
   std::vector<Result> result_;
-  ModelType model_type_;
+  ModelType model_type_{ModelType::DETECTION_V11};  // 默认值，避免分支都不匹配时读到未初始化内存
   ModelFormat model_format_;
   float iou_threshold_;
 };

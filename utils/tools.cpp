@@ -207,8 +207,7 @@ cv::Mat GetImageResult(const cv::Mat &original_image,
   auto image = original_image.clone();
   int width = image.cols;
   int height = image.rows;
-#if defined(X5H)
-  if (std::getenv("X5H_DBG_SEG") != nullptr) {
+if (std::getenv("YOLO_DBG_SEG") != nullptr) {
     static int dbg_cnt = 0;
     if (dbg_cnt++ < 3) {
       std::printf("[dbg] results=%zu\n", results.size());
@@ -222,7 +221,6 @@ cv::Mat GetImageResult(const cv::Mat &original_image,
       }
     }
   }
-#endif
   std::vector<Object> objects;
   for (auto result : results) {
     if (result.model_type == YoloPostProcess::ModelType::SEGMENT_V11) {
@@ -254,18 +252,16 @@ cv::Mat GetImageResult(const cv::Mat &original_image,
       objects.push_back(object);
     }
   }
-#if defined(X5H)
-  // X5H 无显示环境：设置 X5H_SAVE_DIR 后把每帧结果存成 jpg，便于离线核对坐标映射
+// 无显示环境：设置 YOLO_SAVE_DIR 后把每帧结果存成 jpg，便于离线核对
   {
     static int save_index = 0;
-    const char *save_dir = std::getenv("X5H_SAVE_DIR");
+    const char *save_dir = std::getenv("YOLO_SAVE_DIR");
     if (save_dir != nullptr && save_index < 200) {
       char path[512];
       std::snprintf(path, sizeof(path), "%s/frame%04d.jpg", save_dir, save_index++);
       cv::imwrite(path, image);
     }
   }
-#endif
   if (enable_track) {
     static std::unique_ptr<BYTETracker> tracker = nullptr;
     if (tracker == nullptr) {
