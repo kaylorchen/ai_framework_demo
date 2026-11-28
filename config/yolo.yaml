@@ -18,7 +18,7 @@ model_path: "/home/ubuntu/cmp/npy200/hardware.nnx"
 #model_path: "../model/yolo/yolo11n-pose.trt"
 #model_path: "../model/yolo/yolov13n.trt"
 #model_path: "../model/yolo/yolo11n-seg.rknn"
-video_path: "../model/video/rose_35s.mp4"
+video_path: "../model/video/rose_15s.mp4"
 video_play_fps: 25
 thread_num: 1
 cv_show: true
